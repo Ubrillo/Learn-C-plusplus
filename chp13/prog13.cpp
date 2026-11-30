@@ -28,7 +28,7 @@ public:
             return *elements;
     }
 
-    StrVec(StrVec&&);
+    StrVec(StrVec&&) noexcept;
 
 private:
     static std::allocator<string> alloc;
@@ -107,10 +107,10 @@ StrVec::StrVec(std::initializer_list<string> il):
     }
 }
 
-// StrVec::StrVec(StrVec &&)
-// {
-//
-// }
+StrVec& StrVec::operator=(StrVec &&) noexcept
+{
+
+}
 
 
 int main() {

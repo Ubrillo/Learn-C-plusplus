@@ -31,19 +31,55 @@ class Query {
         //Query(shared_ptr<Query_base> query): q(query) {}
 
         Query_base* q;
-        Query(Query_base* query): q(query) {}
-
+        std::size_t *user;
+        Query(Query_base* query): q(query), user(new std::size_t(1)) {}
 
     public:
         Query(const std::string&);
         QueryResult eval(const TextQuery& t) const { return q->eval(t); }
         std::string rep() const { return q->rep(); }
 
+        Query(const Query &query): q(query.q), user(query.user){ ++*user; }
+
+        Query& operator=(const Query&);
+
+        Query(Query &&rhs) noexcept; //move operator
+
+        Query& operator=(Query &&rhs) noexcept;
 
         ~Query() {
-            delete q;
+            if (--*user == 0) {
+                delete q;
+                delete user;
+            }
         }
 };
+
+Query& Query::operator=(const Query &rhs) {
+    ++*rhs.user;
+    if (--*user == 0) {
+        delete q;
+        delete user;
+    }
+    q = rhs.q;
+    user = rhs.user;
+    return *this;
+}
+
+Query::Query(Query &&rhs) noexcept : q(rhs.q), user(rhs.user) {
+    q = nullptr;
+    user = nullptr;
+}
+
+Query& Query::operator=(Query &&rhs) noexcept {
+    if (this != &rhs) {
+        delete q;
+        delete user;
+        q = rhs.q;
+        user = rhs.user;
+    }
+    return *this;
+}
 
 std::ostream& operator<<(std::ostream& os, const Query& query)
 {
@@ -58,7 +94,7 @@ class WordQuery : public Query_base {
     string query_word;
 };
 
-inline Query::Query(const std::string& s): q(new WordQuery(s)) {}
+inline Query::Query(const std::string& s): q(new WordQuery(s)), user(new std::size_t(1)) {}
 
 class NotQuery : public Query_base {
     friend Query operator~(const Query&);
@@ -77,7 +113,7 @@ inline Query operator~(const Query& operand)
 
 class BinaryQuery : public Query_base {
     protected:
-        BinaryQuery(const Query& l, const Query& r, const string& s):
+        BinaryQuery(const Query &l, const Query &r, const string &s):
             lhs(l), rhs(r), opSym(s){}
     string rep() const {return "(" + lhs.rep() + " " + opSym + " " + rhs.rep() + ")";}
 
@@ -94,7 +130,7 @@ class AndQuery : public BinaryQuery
     QueryResult eval(const TextQuery&) const;
 };
 
-inline Query operator&(const Query& lhs, const Query& rhs)
+inline Query operator&(const Query &lhs, const Query &rhs)
 {
     //return std::shared_ptr<Query_base>(new AndQuery(lhs, rhs));
     return  new AndQuery(lhs, rhs);

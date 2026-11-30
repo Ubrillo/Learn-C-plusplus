@@ -19,7 +19,7 @@ class StrBlob {
         typedef std::vector<std::string>::size_type size_type;
 
         StrBlob(): data(make_shared<vector<string>>()){}
-        StrBlob(std::initializer_list<std::string> il):data(make_shared<vector<string>>(il)){}
+        StrBlob(std::initializer_list<string> il):data(make_shared<vector<string>>(il)){}
 
         size_type size() const {
             return data->size();
@@ -58,7 +58,7 @@ class StrBlob {
     private:
         std::shared_ptr<std::vector<std::string>> data;
 
-    void check(size_type i, const std::string &msg) const {
+    void check(size_type i, const string &msg) const {
             if (i >= data->size()) {
                 throw std::out_of_range(msg);
             }

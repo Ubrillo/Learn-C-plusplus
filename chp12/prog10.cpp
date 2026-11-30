@@ -9,7 +9,7 @@
 #include <vector>
 #include <set>
 #include <sstream>
-#include "prog10.h"
+#include "prog5.h"
 
 using namespace std;
 
@@ -86,8 +86,7 @@ ostream &print(ostream &os, const QueryResult &qr) {
 }
 
 int main() {
-
-
+    
     ifstream file("scratch");
     if (!file) {
         cout << "oops!!" << endl;
@@ -99,5 +98,4 @@ int main() {
         QueryResult qr(index.query("learn"));
         print(cout, qr);
     }
-
 }

@@ -2,7 +2,7 @@
 // Created by ubril on 10/28/2026.
 //
 
-#include "prog51.h"
+#include "prog6.h"
 
 // class tester {
 // public:
@@ -27,14 +27,12 @@ int main()
      // Query b = Query("bird");
      // Query query = a & b;
 
-    Query query = Query("fiery") & Query("bird");// | Query("Emma");
+    History history;
+    Query q1 = Query("her") | Query("him"); // | Query("Emma");
+    //history.addQuery(q1);
+    //Query q1 = Query("hair") & history.getQuery(1);
 
-     QueryResult result = query.eval(index);
-
-    cout << query.rep() << endl;
-
-    print(cout, result);
-
-    //tester testMe;
+    QueryResult result = q1.eval(index);
+    print(cout, result, {3, 3});
 
 }

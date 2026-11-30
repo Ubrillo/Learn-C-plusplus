@@ -9,7 +9,7 @@
 #include <vector>
 #include <set>
 #include <sstream>
-#include "prog10.h"
+#include "prog5.h"
 
 using namespace std;
 
@@ -17,7 +17,7 @@ class QueryResult;
 
 class TextQuery {
     public:
-        using line_no = pmr::vector<string>::size_type;
+        using line_no = vector<string>::size_type;
         TextQuery(ifstream&);
         QueryResult query(const string&) const;
 
@@ -45,12 +45,12 @@ TextQuery::TextQuery(ifstream &is)  {
 }
 
 class QueryResult {
-    friend ostream &print(ostream &, const QueryResult &);
+    friend ostream &print(ostream &, const QueryResult &, pair<size_t, size_t>);
     private:
-        using line_no = pmr::vector<string>::size_type;
+        using line_no = vector<string>::size_type;
         string sought;
         shared_ptr<set<line_no>> lines;
-        const StrBlob &file{};
+        const StrBlob &file;
 
     public:
         QueryResult(string s, shared_ptr<set<line_no>> p,
@@ -59,9 +59,18 @@ class QueryResult {
         auto get_file() const -> const StrBlob& {
             return file;
         }
+
+        set<line_no>::iterator begin() const {
+            return lines->begin();
+        }
+
+        set<line_no>::iterator end() const {
+            return lines->end();
+        }
 };
 
-QueryResult TextQuery::query(const string &sought)const {
+QueryResult TextQuery::query(const string &sought) const
+{
     static shared_ptr<set<line_no>> nodata(new set<line_no>);
     auto loc = wm.find(sought);
     if (loc == wm.end()) {
@@ -71,33 +80,36 @@ QueryResult TextQuery::query(const string &sought)const {
     }
 }
 
-string make_plural(size_t ctr, const string &word, const string &ending) {
+string make_plural(size_t ctr, const string &word, const string &ending)
+{
     return (ctr > 1) ? word + ending : word;
 }
 
-ostream &print(ostream &os, const QueryResult &qr) {
+ostream &print(ostream &os, const QueryResult &qr, pair<size_t, size_t>line = {1, 100})
+{
     os << qr.sought << " occurs " << qr.lines->size() << " "
     << make_plural(qr.lines->size(), "time", "s") << endl;
 
     for (auto num: *qr.lines) {
-        os << "\t(line " << num+1 << ") " << *(qr.file.begin() + num) << endl;
+        if (num+1 >= line.first && num+1 <= line.second)
+            os << "\t(line " << num+1 << ") " << *(qr.file.begin() + num) << endl;
     }
     return os;
 }
 
-int main() {
-
-
-    ifstream file("scratch");
-    if (!file) {
-        cout << "oops!!" << endl;
-        cerr << "Unable to open file" << endl;
-    }else {
-
-        TextQuery index(file);
-        //string text = ;
-        QueryResult qr(index.query("learn"));
-        print(cout, qr);
-    }
-
-}
+// int main() {
+//
+//
+//     ifstream file("scratch");
+//     if (!file) {
+//         cout << "oops!!" << endl;
+//         cerr << "Unable to open file" << endl;
+//     }else {
+//
+//         TextQuery index(file);
+//         //string text = ;
+//         QueryResult qr(index.query("learn"));
+//         print(cout, qr);
+//     }
+//
+// }

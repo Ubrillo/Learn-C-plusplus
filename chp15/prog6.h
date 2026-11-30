@@ -5,7 +5,11 @@
 #ifndef C_PROG51_H
 #define C_PROG51_H
 #include <algorithm>
+#include <memory>
 #include "prog5.cpp"
+
+
+
 
 class Query_base {
     friend class Query;
@@ -25,23 +29,33 @@ class Query {
     friend Query operator&(const Query&, const Query&);
 
     private:
-        //std::shared_ptr<Query_base> q;
-        //Query(shared_ptr<Query_base> query): q(query) {}
-
-        Query_base* q;
-        Query(Query_base* query): q(query) {}
-
-
+        std::shared_ptr<Query_base> q;
+        Query(shared_ptr<Query_base> query): q(query) {}
     public:
         Query(const std::string&);
         QueryResult eval(const TextQuery& t) const { return q->eval(t); }
         std::string rep() const { return q->rep(); }
 
-
-        ~Query() {
-            delete q;
-        }
 };
+
+class History {
+    static unique_ptr<map<size_t, Query>> history;
+    public:
+        void addQuery (Query&);
+        Query getQuery(size_t n) const;
+
+};
+unique_ptr<map<size_t, Query>> History::history(new map<size_t, Query>());
+
+void History::addQuery(Query &query) {
+    size_t n = history->size() + 1;
+    history->insert({n, query});
+}
+
+inline Query History::getQuery(size_t n) const {
+    return history->at(n);
+}
+
 
 std::ostream& operator<<(std::ostream& os, const Query& query)
 {
@@ -69,8 +83,10 @@ class NotQuery : public Query_base {
 
 inline Query operator~(const Query& operand)
 {
-    //return shared_ptr<Query_base>(new NotQuery(operand));
-    return  new NotQuery(operand);
+    Query query(shared_ptr<Query_base>(new NotQuery(operand)));
+    History history;
+    history.addQuery(query);
+    return query;
 }
 
 class BinaryQuery : public Query_base {
@@ -94,8 +110,10 @@ class AndQuery : public BinaryQuery
 
 inline Query operator&(const Query& lhs, const Query& rhs)
 {
-    //return std::shared_ptr<Query_base>(new AndQuery(lhs, rhs));
-    return  new AndQuery(lhs, rhs);
+    Query query(shared_ptr<Query_base>(new AndQuery(lhs, rhs)));
+    History history;
+    history.addQuery(query);
+    return query;
 }
 
 class OrQuery : public BinaryQuery {
@@ -105,11 +123,11 @@ class OrQuery : public BinaryQuery {
     QueryResult eval(const TextQuery&) const;
 };
 
-inline Query operator|(const Query &lhs, const Query &rhs)
-{
-    //return shared_ptr<Query_base>(new OrQuery(lhs, rhs));
-
-    return new OrQuery(lhs, rhs);
+inline Query operator|(const Query &lhs, const Query &rhs) {
+    Query query(shared_ptr<Query_base>(new OrQuery(lhs, rhs)));
+    History history;
+    history.addQuery(query);
+    return query;
 }
 
 QueryResult
@@ -152,4 +170,7 @@ QueryResult NotQuery::eval(const TextQuery& text) const
     }
     return QueryResult(rep(), ret_lines, result.get_file());
 }
+
+
+
 #endif //C_PROG51_H
