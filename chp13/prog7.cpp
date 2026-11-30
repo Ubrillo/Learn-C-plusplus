@@ -134,7 +134,7 @@ void swap(Message &lhs, Message &rhs)
         f->remMsg(&rhs);
 
     swap(lhs.folders, rhs.folders);
-    swap(lhs.contents, rhs.contents);
+    swap(lhs.contents, rhs.contents);e
 
     for (auto f: lhs.folders)
         f->addMsg(&lhs);

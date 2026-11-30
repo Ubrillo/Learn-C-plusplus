@@ -12,6 +12,7 @@ using namespace std;
 
 class StrBlob {
     friend class StrBlobPtr; //Not applicable in this program, used in prog6.cpp
+    friend class ConstStrBlobPtr;
 
 public:
     typedef std::vector<std::string>::size_type size_type;
@@ -93,22 +94,61 @@ auto StrBlob::end() {
     return StrBlobPtr(*this, data->size());
 }
 
-int main() {
-    string text;
 
-    const StrBlob blob({"abc", "def", "ghi"});
 
-    StrBlobPtr bp(blob.begin());
-    cout << "PRINTING BLOB TEXT" << endl;
+class ConstStrBlobPtr {
 
-    while (1) {
-        cout << bp.deref() << endl;
-        bp.incr();
+    const weak_ptr<vector<string>>  wptr;
+    size_t curr;
+
+    shared_ptr<vector<string>> check(size_t i, const string &msg) const {
+        auto ret = wptr.lock();
+        if (!ret) {
+            throw runtime_error("unbonund StrBlobPtr");
+        }
+        if (i >= ret->size()) {
+            throw out_of_range(msg);
+        }
+        return ret;
     }
+
+public:
+    ConstStrBlobPtr(): curr(0) {}
+    ConstStrBlobPtr(const StrBlob &blob, size_t sz = 0): wptr(blob.data), curr(sz) {}
+
+    string& deref() const {
+        auto p  = check(curr, "deference past end");
+        return (*p)[curr];
+    }
+
+    ConstStrBlobPtr& incr() {
+        check(curr, "increment past end of StrBlobPtr");
+        ++curr;
+        return *this;
+    }
+};
+
+int main() {
+    // string text;
+    //
+    // const StrBlob blob({"abc", "def", "ghi"});
+    //
+    // StrBlobPtr bp(blob.begin());
+    // cout << "PRINTING BLOB TEXT" << endl;
+
+    // while (1) {
+    //     cout << bp.deref() << endl;
+    //     bp.incr();
+    // }
         // auto p = make_shared<int>(42);
     // weak_ptr<int> wp(p);
     //
     // if (shared_ptr<int> np = wp.lock()) {
     //     cout << *np << endl;
     // }
+    const StrBlob blob1({"abc", "def", "ghi"});
+
+    StrBlob blob2({"abc", "def", "ghi"});
+
+    ConstStrBlobPtr cblop1(blob2);
 }

@@ -42,6 +42,9 @@ private:
 
 allocator<string> StrVec::alloc;
 
+int main() {
+}
+
 void StrVec::push_back(const string &s)
 {
     chk_n_alloc();

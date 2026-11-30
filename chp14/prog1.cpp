@@ -38,7 +38,13 @@ public:
     }
 
     std::string isbn() const {return bookNo;}
+
     Sales_data& combine(const Sales_data&);
+
+    Sales_data& operator+=(const Sales_data& );
+
+    Sales_data operator+(const Sales_data&) const;
+    Sales_data& operator=(const std::string&);
 
 private:
     double avg_price() const {return units_sold ? revenue / units_sold : 0;}
@@ -93,12 +99,6 @@ istream& operator>>(istream& is, Sales_data &item) {
     return is;
 }
 
-Sales_data
-operator+(const Sales_data &lhs, const Sales_data &rhs) {
-    Sales_data  sum = lhs;
-    sum += rhs;
-    return sum;
-}
 
 bool operator==(const Sales_data &lhs, const Sales_data &rhs) {
     return lhs.isbn() == rhs.isbn() &&
@@ -110,14 +110,37 @@ bool operator!=(const Sales_data &lhs, const Sales_data &rhs) {
     return !(lhs == rhs);
 }
 
+Sales_data Sales_data::
+operator+( const Sales_data &rhs) const {
+    Sales_data sum = *this;
+    sum.units_sold += rhs.units_sold;
+    sum.revenue += rhs.revenue;
+    return sum;
+}
+
+Sales_data& Sales_data::operator+=(const Sales_data& rhs) {
+    *this  = *this + rhs;
+    return *this;
+}
+
+Sales_data& Sales_data::operator=(const std::string& ss)
+{
+    bookNo = ss;
+    return *this;
+}
 
 
 int main() {
+
     Sales_data item1("a", 1.0, 2.0);
     Sales_data item2("b", 2.0, 3.0);
 
-    std::cin >> item1;
-    std::cout << item1;
+    Sales_data item3("c", 4.0, 5.0);
 
+    item1 = "ll-ll-ll";
 
+    std::cout << item1 << std::endl;
+
+    // std::cin >> item1;
+    // std::cout << item1;
 }

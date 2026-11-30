@@ -30,7 +30,6 @@ private:
 
 };
 
-
 HasPtr::~HasPtr() {
     if (--*use == 0) {
         delete ps;
@@ -57,7 +56,6 @@ int main() {
     HasPtr hp("hello");
     HasPtr hp2;
     hp2 = hp;
-
 
     cout << hp.getUse() << endl;
     cout << hp2.getUse() << endl;

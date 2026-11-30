@@ -46,11 +46,11 @@ class StrBlob {
             return data->back();
         }
 
-        auto begin() const {
+        vector<string>::iterator begin() const {
             check(0, "begin on empty StrBlob");
             return data->begin();
         }
-        auto end() const {
+        vector<string>::iterator end() const {
             check(0, "end on empty StrBlob");
             return data->end();
         }

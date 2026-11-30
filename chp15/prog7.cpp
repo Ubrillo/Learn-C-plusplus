@@ -3,7 +3,7 @@
 //
 
 
-#include "prog51.h"
+#include "prog7.h"
 
 // class tester {
 // public:
@@ -28,7 +28,7 @@ int main()
     // Query b = Query("bird");
     // Query query = a & b;
 
-    Query query = Query("fiery") & Query("bird");// | Query("Emma");
+    Query query = Query("more") & Query("bird") | Query("Emma");
 
     QueryResult result = query.eval(index);
 

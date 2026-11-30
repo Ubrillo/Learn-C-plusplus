@@ -34,6 +34,11 @@ public:
     void push_back(const char* cptr);
     String (String&&) noexcept;
 
+    char& operator[](std::size_t n)
+        {return elements[n];}
+    const char& operator[](std::size_t n) const
+        {return elements[n];}
+
 private:
     static allocator<char> alloc;
     void chk_n_alloc() {if (size() == capacity()) reallocate();}
@@ -140,6 +145,7 @@ bool operator!=(const String& lhs, const String& rhs) {
     return !(lhs == rhs);
 }
 
+
 int main() {
     // String abc;
     // abc.push_back('a');
@@ -167,6 +173,8 @@ int main() {
     s1.push_back("3");
     s2.push_back("5");
 
-    std::cout << int(s1==s2) << std::endl;
+    s1[1] = 'k';
+
+    std::cout << s1[1] << std::endl;
 
 }

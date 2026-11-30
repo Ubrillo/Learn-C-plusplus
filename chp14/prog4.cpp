@@ -1,8 +1,6 @@
 //
 // Created by ubril on 10/22/2026.
 //
-
-
 #include <iostream>
 #include <string>
 using  std::string;
@@ -29,9 +27,18 @@ public:
     std::string& front() const {
         if (elements)
             return *elements;
+        //return *elements;
     }
 
     StrVec(StrVec&&);
+
+    StrVec& operator=(std::initializer_list<string>);
+
+    std::string& operator[](std::size_t n)
+        {return elements[n];}
+    const std::string& operator[](std::size_t n) const
+        {return elements[n];}
+
 
 private:
     static std::allocator<string> alloc;
@@ -89,7 +96,6 @@ void StrVec::reallocate() {
     auto first = alloc.allocate(newcapacity);
 
     auto last = uninitialized_copy(make_move_iterator(begin()), make_move_iterator(end()), first);
-
     // auto dest = newdata;
     // auto elem = elements;
     // for (size_t i=0; i != size(); ++i) {
@@ -100,7 +106,6 @@ void StrVec::reallocate() {
     first_free = last;
     cap = elements + newcapacity;
 }
-
 
 StrVec::StrVec(std::initializer_list<string> il):
     elements(nullptr), first_free(nullptr), cap(nullptr)
@@ -129,17 +134,30 @@ bool operator!=(const StrVec& lhs, const StrVec& rhs) {
     return !(lhs == rhs);
 }
 
+StrVec& StrVec::operator=(std::initializer_list<string> il)
+{
+    auto data = alloc_n_copy(il.begin(), il.end());
+    free();
+    elements = data.first;
+    first_free = cap = data.second;
+    return *this;
+}
 
-int main() {
-    StrVec vec, vec2;
-    vec.push_back("1");
-    //vec2.push_back("1");
 
-    // vec.push_back("abc");
-    // vec.push_back("def");
-    //
-    // vec2.push_back("abc");
-    // vec2.push_back("df");
 
-    std::cout << static_cast<int>(vec == vec2) << std::endl;
+
+
+int main()
+{
+    StrVec svec = {"3", "4", "5"}, vec2;
+
+
+    const StrVec  cvec = svec;
+
+    if (svec.size() && svec[0].empty()) {
+        svec[0] = "zero";
+        cvec[0] = "zip";
+    }
+
+    //std::cout << vec.front() << std::endl;
 }

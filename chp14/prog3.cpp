@@ -15,6 +15,8 @@ class StrBlob {
 
     friend bool operator==(const StrBlob&, const StrBlob&);
 
+    friend class ConstStrBlobPtr;
+
 public:
     typedef std::vector<std::string>::size_type size_type;
 
@@ -46,6 +48,11 @@ public:
     StrBlobPtr begin() const ;
     StrBlobPtr end() const;
 
+    std::string& operator[](size_t n)
+        {return data->operator[](n);}
+    const std::string& operator[](std::size_t n) const
+        {return (*data)[n];}
+
 private:
     std::shared_ptr<std::vector<std::string>> data;
 
@@ -56,6 +63,12 @@ private:
     }
 
 };
+
+
+
+
+
+
 
 class StrBlobPtr {
     friend bool operator==(const StrBlobPtr& lhs, const StrBlobPtr& rhs);
@@ -88,6 +101,33 @@ public:
         ++curr;
         return *this;
     }
+
+
+    std::string& operator[](size_t n)
+        {return wptr.lock()->operator[](n);}
+    const std::string& operator[](std::size_t n) const
+        {return (*wptr.lock())[n];}
+
+
+    StrBlobPtr& operator++();
+    StrBlobPtr& operator--();
+    StrBlobPtr operator++(int);
+    StrBlobPtr operator--(int);
+    StrBlobPtr operator+(size_t);
+    StrBlobPtr operator-(size_t n);
+    StrBlobPtr operator-(StrBlobPtr&);
+
+
+    string& operator*() const{
+        auto p = check(curr, "dereference past end of StrBlobPtr");
+        return (*p)[curr];
+    }
+
+    string* operator->() const {
+        return &this->operator*();
+    }
+
+
 };
 
 StrBlobPtr StrBlob::begin() const {
@@ -112,24 +152,141 @@ bool operator==(const StrBlobPtr& lhs, const StrBlobPtr& rhs) {
         lhs.curr == rhs.curr;
 }
 
+StrBlobPtr& StrBlobPtr::operator++()
+{
+    check(curr, "increment past end of StrBlobPtr");
+    ++curr;
+    return *this;
+}
+StrBlobPtr& StrBlobPtr::operator--()
+{
+    --curr;
+    check(curr, "decrement past end of StrBlobPtr");
+    return *this;
+}
+StrBlobPtr StrBlobPtr::operator++(int) {
+    StrBlobPtr ret = *this;
+    ++*this;
+    return ret;
+}
+
+
+StrBlobPtr StrBlobPtr::operator--(int) {
+    StrBlobPtr ret = *this;
+    --*this;
+    return ret;
+}
+
+StrBlobPtr StrBlobPtr::operator+(size_t n)
+{
+    StrBlobPtr ret = *this;
+    check(ret.curr+n, "increment past end of StrBlobPtr");
+    ret.curr += n;
+    return ret;
+}
+
+StrBlobPtr StrBlobPtr::operator-(size_t n)
+{
+    StrBlobPtr ret = *this;
+    ret.curr -= n;
+    check(ret.curr, "increment past end of StrBlobPtr");
+    return ret;
+}
+
+StrBlobPtr StrBlobPtr::operator-(StrBlobPtr& rhs)
+{
+    if (wptr.lock() == rhs.wptr.lock()) {
+        StrBlobPtr ret = *this;
+        ret.curr -= rhs.curr;
+        check(ret.curr, "difference end of StrBlobPtr");
+        return ret;
+    }
+}
+
+//
+// class ConstStrBlobPtr {
+//
+//     const weak_ptr<vector<string>>  wptr;
+//     size_t curr;
+//
+//     shared_ptr<vector<string>> check(size_t i, const string &msg) const {
+//         auto ret = wptr.lock();
+//         if (!ret) {
+//             throw runtime_error("unbonund StrBlobPtr");
+//         }
+//         if (i >= ret->size()) {
+//             throw out_of_range(msg);
+//         }
+//         return ret;
+//     }
+//
+// public:
+//     ConstStrBlobPtr(): curr(0) {}
+//     ConstStrBlobPtr(const StrBlob &blob, size_t sz = 0): wptr(blob.data), curr(sz) {}
+//
+//     const string& deref() const {
+//         auto p  = check(curr, "deference past end");
+//         return (*p)[curr];
+//     }
+//
+//     ConstStrBlobPtr& incr() {
+//         check(curr, "increment past end of StrBlobPtr");
+//         ++curr;
+//         return *this;
+//     }
+//
+//     const string& operator*() const{
+//         auto p = check(curr, "dereference past end of StrBlobPtr");
+//         return (*p)[curr];
+//     }
+//
+//     const string* operator->() const {
+//         return &this->operator*();
+//     }
+// };
+
+
+class PtrStrBlobPtr {
+public:
+    PtrStrBlobPtr(StrBlobPtr* p):ptr(p) {}
+
+    string& operator*() const{
+        // auto p = check(curr, "dereference past end of StrBlobPtr");
+        // return (*p)[curr];
+        //cout <<"i was called" << endl;
+        return (*ptr).operator*();
+    }
+
+    string* operator->() const {
+        cout <<"i was called" << endl;
+        return &this->operator*();
+    }
+
+private:
+        StrBlobPtr* ptr;
+};
 
 int main() {
-    string text;
-
-    const StrBlob blob1({"abc", "def", "ghi"});
-    const StrBlob blob2({"abc", "def", "ghi"});
-
-    StrBlobPtr bp1(blob1.begin());
-    StrBlobPtr bp2 = StrBlobPtr(blob1.begin());
-
-
-    // cout << "PRINTING BLOB TEXT" << endl;
+    // string text;
     //
-    // while (1) {
-    //     cout << bp.deref() << endl;
-    //     bp.incr();
-    // }
+    // StrBlob blob1({"abc", "def", "ghi", "jkl", "mno"});
+    //
+    // StrBlobPtr bp1(blob1.begin());
+    // StrBlobPtr bp2(blob1.begin());
+    // StrBlobPtr bp3 = bp2 + 3;
+    // bp1++;
+    // bp3  = bp3 - bp1;
+    // std::cout << bp3.deref() << std::endl;
 
-    cout << static_cast<int>(bp1 == bp2) << endl;
+    StrBlob blob1({"abc", "def", "ghi", "jkl", "mno"});
+
+    StrBlobPtr p(blob1);
+    *p = "okay";
+    // cout << p->size() << endl;
+    // cout << (*p).size() << endl;
+    // cout << *p << endl;
+
+    PtrStrBlobPtr ptrb(&p);
+    cout << ptrb->empty()<<endl;
 
 }
