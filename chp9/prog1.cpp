@@ -4,6 +4,10 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <list>
+#include <deque>
+
+using namespace std;
 
 class NoDefault {
 public:
@@ -11,4 +15,10 @@ public:
 
 };
 
-std::vector<NoDefault> v1(10, init);
+//std::vector<NoDefault> v1(10, init);
+
+int main() {
+
+    list<deque<int>> listx(10);
+
+}
