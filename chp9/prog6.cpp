@@ -12,17 +12,16 @@
 using namespace std;
 
 int main() {
-
     vector<int> v = {0,1,2,3,4,5,6,7,8,9};
     auto itr = v.begin();
-    while (itr != v.end()) {
+    while (itr != v.end()){
         if (*itr % 2) {
             v.insert(itr, *itr);
-            itr += 2;
         }
-        else {
-            itr = v.erase(itr);
-        }
+    // else {
+    //     itr = v.erase(itr);
+    // }
+        ++itr;
     }
     for (auto i: v) {
         cout << i << endl;
