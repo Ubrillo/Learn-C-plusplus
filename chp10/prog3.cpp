@@ -30,8 +30,12 @@ bool compareIsbn(const Sales_data &s1, const Sales_data &s2) {
 }
 
 
-int main() {
+bool greaterThanFive(string& s1) {
+    return s1.size() >= 5;
+}
 
+
+int main() {
     // vector<string> words;
     // string word;
     // while (cin >> word) {
@@ -45,18 +49,27 @@ int main() {
     //     cout << i << " ";
     // }
 
-    vector<Sales_data> transactions;
-    for (auto i=9; i > 0; --i) {
-        transactions.emplace_back(Sales_data(to_string(i)));
-    }
+    // vector<Sales_data> transactions;
+    // for (auto i=9; i > 0; --i) {
+    //     transactions.emplace_back(Sales_data(to_string(i)));
+    // }
+    //
+    // for (auto &i : transactions) {
+    //     cout << i.isbn() <<  endl;
+    // }
+    //
+    // sort(transactions.begin(), transactions.end(), compareIsbn);
+    //
+    // for (auto &i : transactions) {
+    //     cout << i.isbn() << endl;
+    // }
 
-    for (auto &i : transactions) {
-        cout << i.isbn() <<  endl;
-    }
+    vector<string> words{"abc", "agadgdf", "asd", "adfgp"};
+    auto it = partition(words.begin(), words.end(), greaterThanFive);
 
-    sort(transactions.begin(), transactions.end(), compareIsbn);
-
-    for (auto &i : transactions) {
-        cout << i.isbn() << endl;
+    auto itr = words.begin();
+    while (itr != it){
+        cout << *itr << endl;
+        ++itr;
     }
 }
