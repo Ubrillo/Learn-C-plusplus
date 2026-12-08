@@ -5,10 +5,18 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <stdexcept>
+#include <iostream>
 using namespace std;
 
+template<typename> class BlobPtr;
+template<typename> class Blob;
 template<typename T>
-class Blob {
+    bool operator==(const Blob<T>&, const Blob<T>&);
+
+template<typename T> class Blob {
+    friend class BlobPtr<T>;
+    friend bool operator==(const Blob<T>&, const Blob<T>&);
 public:
     typedef T value_type;
     typedef typename std::vector<T>::size_type size_type;
@@ -32,4 +40,43 @@ private:
     void check(size_type i, const string &msg) const;
 };
 
-int main(){}
+template <typename T>
+Blob<T>::Blob() : data(make_shared<vector<T>>()){}
+
+template<typename T>
+Blob<T>::Blob(initializer_list<T> il):
+    data(make_shared<vector<T>>(il)){}
+
+template <typename T>
+void Blob<T>::check(size_type i, const string &msg) const {
+    if (i >= data->size())
+        throw std::out_of_range(msg);
+}
+
+template <typename T>
+T& Blob<T>::back() {
+    check(0, "back on empty Blob");
+    return data->back();
+}
+
+template <typename T>
+T& Blob<T>::operator[] (size_type i) {
+    check(i, "subcript of out range");
+    return (*data)[i];
+}
+
+template <typename T> void Blob<T>::pop_back() {
+    check(0, "pop_back on empty Blob");
+    data->pop_back();
+}
+
+template<typename T>
+    bool operator==(const Blob<T>&lhs, const Blob<T>&rhs)
+{
+    return lhs.data == rhs.data;
+}
+
+int main() {
+    Blob<int> blob({1,2,3});
+    cout << blob.back() << endl;
+}
