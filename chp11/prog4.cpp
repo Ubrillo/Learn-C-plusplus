@@ -9,7 +9,7 @@
 #include <vector>
 #include <algorithm>
 #include <list>
-#include "../chp7b/prog1.cpp"
+
 
 using namespace std;
 
