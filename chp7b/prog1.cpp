@@ -96,20 +96,19 @@ Sales_data add(const Sales_data& lhs, const Sales_data& rhs) {
 //     return os;
 // }
 
-int main() {
-    // Person p1, p2;
-    // read(read(std::cin, p1), p2);
-    // print(print(std::cout, p1),  p2);
-
-    //Sales_data item(std::cin);
-    //print(std::cout, item);
-
-    std::string null_book = "9-0-00-0";
-    // Sales_data item(null_book);
-    // item.combine(null_book);
-
-    Sales_data item2 = null_book;
-    print(std::cout, item2);
-
-
-}
+// int main() {
+//     // Person p1, p2;
+//     // read(read(std::cin, p1), p2);
+//     // print(print(std::cout, p1),  p2);
+//
+//     //Sales_data item(std::cin);
+//     //print(std::cout, item);
+//
+//     std::string null_book = "9-0-00-0";
+//     // Sales_data item(null_book);
+//     // item.combine(null_book);
+//
+//     Sales_data item2 = null_book;
+//     print(std::cout, item2);
+//
+// }

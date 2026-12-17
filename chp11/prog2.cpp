@@ -24,8 +24,9 @@ int main() {
     // words["come"] = list<int>{1,2,3,4};
     // words["go"] = list<int>{4,5,6,7};
     //
-    // //map<vector<int>::iterator, >x;
-    // multiset<Sales_data, decltype(compareIsbn)> bookstore();
+    //map<vector<int>::iterator, >x;
+    //multiset<Sales_data, decltype(compareIsbn)*> bookstore(compareIsbn);
+
 
     //Ex11.12
     // string key;

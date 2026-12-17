@@ -129,7 +129,6 @@ Sales_data& Sales_data::operator=(const std::string& ss)
     return *this;
 }
 
-
 int main() {
 
     Sales_data item1("a", 1.0, 2.0);

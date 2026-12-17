@@ -42,7 +42,6 @@ public:
     std:: string& back() const {
         check(0, "back on empty StrBlob");
         return data->back();
-
     }
 
     StrBlobPtr begin() const ;
@@ -63,12 +62,6 @@ private:
     }
 
 };
-
-
-
-
-
-
 
 class StrBlobPtr {
     friend bool operator==(const StrBlobPtr& lhs, const StrBlobPtr& rhs);
