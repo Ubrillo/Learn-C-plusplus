@@ -1,0 +1,2 @@
+/home/ubrillo/c++/gdb/build/CMakeFiles/edit_cache.dir
+/home/ubrillo/c++/gdb/build/CMakeFiles/rebuild_cache.dir
