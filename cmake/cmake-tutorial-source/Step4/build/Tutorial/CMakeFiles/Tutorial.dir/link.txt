@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/Tutorial.dir/Tutorial.cxx.o -o Tutorial   -L/home/ubrillo/c++/cmake/cmake-tutorial-source/Step4/Vendor/lib  -Wl,-rpath,/home/ubrillo/c++/cmake/cmake-tutorial-source/Step4/Vendor/lib ../MathFunctions/libMathFunctions.a -lVendor 
