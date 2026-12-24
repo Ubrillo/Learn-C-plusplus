@@ -1,6 +1,5 @@
-CMakeFiles/hello_test.dir/hello_test.cc.o: \
- /home/ubrillo/c++/gtest/my_project/hello_test.cc \
- /usr/include/stdc-predef.h \
+CMakeFiles/tprog1.dir/tprog1.cpp.o: \
+ /home/ubrillo/c++/gtest/my_project/tprog1.cpp /usr/include/stdc-predef.h \
  /home/ubrillo/c++/gtest/my_project/build/_deps/googletest-src/googletest/include/gtest/gtest.h \
  /usr/include/c++/13/cstddef \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \

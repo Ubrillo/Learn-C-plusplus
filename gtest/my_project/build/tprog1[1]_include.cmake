@@ -1,0 +1,5 @@
+if(EXISTS "/home/ubrillo/c++/gtest/my_project/build/tprog1[1]_tests.cmake")
+  include("/home/ubrillo/c++/gtest/my_project/build/tprog1[1]_tests.cmake")
+else()
+  add_test(tprog1_NOT_BUILT tprog1_NOT_BUILT)
+endif()

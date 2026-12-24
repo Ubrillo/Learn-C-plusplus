@@ -1,4 +1,4 @@
-/home/ubrillo/c++/gtest/my_project/build/CMakeFiles/hello_test.dir
+/home/ubrillo/c++/gtest/my_project/build/CMakeFiles/tprog1.dir
 /home/ubrillo/c++/gtest/my_project/build/CMakeFiles/test.dir
 /home/ubrillo/c++/gtest/my_project/build/CMakeFiles/edit_cache.dir
 /home/ubrillo/c++/gtest/my_project/build/CMakeFiles/rebuild_cache.dir

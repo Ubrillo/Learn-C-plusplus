@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/tprog1.dir/tprog1.cpp.o -o tprog1  lib/libgtest_main.a lib/libgtest.a 

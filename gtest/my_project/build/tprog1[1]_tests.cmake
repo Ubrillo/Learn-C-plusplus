@@ -1,0 +1,5 @@
+add_test([=[FactorialTest.HandlesZeroInput]=]  [==[/home/ubrillo/c++/gtest/my_project/build/tprog1]==] [==[--gtest_filter=FactorialTest.HandlesZeroInput]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[FactorialTest.HandlesZeroInput]=]  PROPERTIES WORKING_DIRECTORY [==[/home/ubrillo/c++/gtest/my_project/build]==] SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==])
+add_test([=[FactorialTest.HandlesPositiveInput]=]  [==[/home/ubrillo/c++/gtest/my_project/build/tprog1]==] [==[--gtest_filter=FactorialTest.HandlesPositiveInput]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[FactorialTest.HandlesPositiveInput]=]  PROPERTIES WORKING_DIRECTORY [==[/home/ubrillo/c++/gtest/my_project/build]==] SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==])
+set(  tprog1_TESTS FactorialTest.HandlesZeroInput FactorialTest.HandlesPositiveInput)
