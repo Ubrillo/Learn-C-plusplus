@@ -1,20 +1,20 @@
-Start testing: Dec 21 19:25 GMT
+Start testing: Dec 22 00:46 GMT
 ----------------------------------------------------------
-1/1 Testing: HelloTest.BasicAssertions
-1/1 Test: HelloTest.BasicAssertions
-Command: "/home/ubrillo/c++/gtest/my_project/build/hello_test" "--gtest_filter=HelloTest.BasicAssertions" "--gtest_also_run_disabled_tests"
+1/2 Testing: FactorialTest.HandlesZeroInput
+1/2 Test: FactorialTest.HandlesZeroInput
+Command: "/home/ubrillo/c++/gtest/my_project/build/tprog1" "--gtest_filter=FactorialTest.HandlesZeroInput" "--gtest_also_run_disabled_tests"
 Directory: /home/ubrillo/c++/gtest/my_project/build
-"HelloTest.BasicAssertions" start time: Dec 21 19:25 GMT
+"FactorialTest.HandlesZeroInput" start time: Dec 22 00:46 GMT
 Output:
 ----------------------------------------------------------
 Running main() from /home/ubrillo/c++/gtest/my_project/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = HelloTest.BasicAssertions
+Note: Google Test filter = FactorialTest.HandlesZeroInput
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from HelloTest
-[ RUN      ] HelloTest.BasicAssertions
-[       OK ] HelloTest.BasicAssertions (0 ms)
-[----------] 1 test from HelloTest (0 ms total)
+[----------] 1 test from FactorialTest
+[ RUN      ] FactorialTest.HandlesZeroInput
+[       OK ] FactorialTest.HandlesZeroInput (0 ms)
+[----------] 1 test from FactorialTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (0 ms total)
@@ -23,8 +23,35 @@ Note: Google Test filter = HelloTest.BasicAssertions
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"HelloTest.BasicAssertions" end time: Dec 21 19:25 GMT
-"HelloTest.BasicAssertions" time elapsed: 00:00:00
+"FactorialTest.HandlesZeroInput" end time: Dec 22 00:46 GMT
+"FactorialTest.HandlesZeroInput" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 21 19:25 GMT
+2/2 Testing: FactorialTest.HandlesPositiveInput
+2/2 Test: FactorialTest.HandlesPositiveInput
+Command: "/home/ubrillo/c++/gtest/my_project/build/tprog1" "--gtest_filter=FactorialTest.HandlesPositiveInput" "--gtest_also_run_disabled_tests"
+Directory: /home/ubrillo/c++/gtest/my_project/build
+"FactorialTest.HandlesPositiveInput" start time: Dec 22 00:46 GMT
+Output:
+----------------------------------------------------------
+Running main() from /home/ubrillo/c++/gtest/my_project/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = FactorialTest.HandlesPositiveInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FactorialTest
+[ RUN      ] FactorialTest.HandlesPositiveInput
+[       OK ] FactorialTest.HandlesPositiveInput (0 ms)
+[----------] 1 test from FactorialTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"FactorialTest.HandlesPositiveInput" end time: Dec 22 00:46 GMT
+"FactorialTest.HandlesPositiveInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 00:46 GMT

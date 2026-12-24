@@ -12,22 +12,22 @@ FetchContent_Declare(
 )
 
 # For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
+#set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+#FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 
 add_executable(
-    hello_test
-    hello_test.cc
+    #hello_test
+    #hello_test.cc
+    tprog1 tprog1.cpp
+
 )
 
 target_link_libraries(
-    hello_test
+    tprog1
     GTest::gtest_main
 )
 
 include(GoogleTest)
-gtest_discover_tests(hello_test)
-
-
+gtest_discover_tests(tprog1)

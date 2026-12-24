@@ -172,17 +172,17 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named hello_test
+# Target rules for targets named tprog1
 
 # Build rule for target.
-hello_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 hello_test
-.PHONY : hello_test
+tprog1: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tprog1
+.PHONY : tprog1
 
 # fast build rule for target.
-hello_test/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hello_test.dir/build.make CMakeFiles/hello_test.dir/build
-.PHONY : hello_test/fast
+tprog1/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tprog1.dir/build.make CMakeFiles/tprog1.dir/build
+.PHONY : tprog1/fast
 
 #=============================================================================
 # Target rules for targets named gmock
@@ -236,29 +236,29 @@ gtest_main/fast:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build
 .PHONY : gtest_main/fast
 
-hello_test.o: hello_test.cc.o
-.PHONY : hello_test.o
+tprog1.o: tprog1.cpp.o
+.PHONY : tprog1.o
 
 # target to build an object file
-hello_test.cc.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hello_test.dir/build.make CMakeFiles/hello_test.dir/hello_test.cc.o
-.PHONY : hello_test.cc.o
+tprog1.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tprog1.dir/build.make CMakeFiles/tprog1.dir/tprog1.cpp.o
+.PHONY : tprog1.cpp.o
 
-hello_test.i: hello_test.cc.i
-.PHONY : hello_test.i
+tprog1.i: tprog1.cpp.i
+.PHONY : tprog1.i
 
 # target to preprocess a source file
-hello_test.cc.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hello_test.dir/build.make CMakeFiles/hello_test.dir/hello_test.cc.i
-.PHONY : hello_test.cc.i
+tprog1.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tprog1.dir/build.make CMakeFiles/tprog1.dir/tprog1.cpp.i
+.PHONY : tprog1.cpp.i
 
-hello_test.s: hello_test.cc.s
-.PHONY : hello_test.s
+tprog1.s: tprog1.cpp.s
+.PHONY : tprog1.s
 
 # target to generate assembly for a file
-hello_test.cc.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hello_test.dir/build.make CMakeFiles/hello_test.dir/hello_test.cc.s
-.PHONY : hello_test.cc.s
+tprog1.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tprog1.dir/build.make CMakeFiles/tprog1.dir/tprog1.cpp.s
+.PHONY : tprog1.cpp.s
 
 # Help Target
 help:
@@ -277,10 +277,10 @@ help:
 	@echo "... gmock_main"
 	@echo "... gtest"
 	@echo "... gtest_main"
-	@echo "... hello_test"
-	@echo "... hello_test.o"
-	@echo "... hello_test.i"
-	@echo "... hello_test.s"
+	@echo "... tprog1"
+	@echo "... tprog1.o"
+	@echo "... tprog1.i"
+	@echo "... tprog1.s"
 .PHONY : help
 
 

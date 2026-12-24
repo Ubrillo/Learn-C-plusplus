@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/ubrillo/c++/gtest/my_project/hello_test.cc" "CMakeFiles/hello_test.dir/hello_test.cc.o" "gcc" "CMakeFiles/hello_test.dir/hello_test.cc.o.d"
+  "/home/ubrillo/c++/gtest/my_project/tprog1.cpp" "CMakeFiles/hello_test.dir/tprog1.cpp.o" "gcc" "CMakeFiles/hello_test.dir/tprog1.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

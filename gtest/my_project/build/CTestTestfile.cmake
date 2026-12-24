@@ -4,5 +4,5 @@
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
-include("/home/ubrillo/c++/gtest/my_project/build/hello_test[1]_include.cmake")
+include("/home/ubrillo/c++/gtest/my_project/build/tprog1[1]_include.cmake")
 subdirs("_deps/googletest-build")

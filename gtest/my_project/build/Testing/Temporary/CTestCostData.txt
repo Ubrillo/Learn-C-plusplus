@@ -1,2 +1,4 @@
-HelloTest.BasicAssertions 3 0.000973447
+HelloTest.BasicAssertions 4 0.000453356
+FactorialTest.HandlesZeroInput 1 0.00172007
+FactorialTest.HandlesPositiveInput 1 0.00166775
 ---
