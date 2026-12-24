@@ -1,0 +1,9 @@
+/home/ubrillo/c++/catchTest/build/CMakeFiles/tests.dir
+/home/ubrillo/c++/catchTest/build/CMakeFiles/edit_cache.dir
+/home/ubrillo/c++/catchTest/build/CMakeFiles/rebuild_cache.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/CMakeFiles/edit_cache.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/CMakeFiles/rebuild_cache.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/src/CMakeFiles/Catch2.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/src/CMakeFiles/Catch2WithMain.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/src/CMakeFiles/edit_cache.dir
+/home/ubrillo/c++/catchTest/build/_deps/catch2-build/src/CMakeFiles/rebuild_cache.dir
